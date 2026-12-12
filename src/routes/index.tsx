@@ -1,25 +1,14 @@
-import { Link, redirect, createFileRoute, Navigate } from '@tanstack/react-router'
-import { getSession } from '@/lib/auth.functions'
-import { Home } from '@/components/Home.tsx'
-import { Header } from '@/components/header.tsx';
+import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/')({
-  loader: async () => {
-    const session = await getSession();
-    if (!session) {
-      await  Navigate({to:'/login'});
-    }
-    return session;
-  },
-  component: IndexComponent,
-})
+export const Route = createFileRoute('/')({ component: Home })
 
-function IndexComponent() {
-  const session = Route.useLoaderData()
-
-  return( 
-    <div>
-      <Header session={session} />
-      <Home />
-    </div>);
+function Home() {
+  return (
+    <div className="p-8">
+      <h1 className="text-4xl font-bold">Welcome to TanStack Start</h1>
+      <p className="mt-4 text-lg">
+        Edit <code>src/routes/index.tsx</code> to get started.
+      </p>
+    </div>
+  )
 }
