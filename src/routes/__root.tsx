@@ -33,7 +33,7 @@ export const Route = createRootRouteWithContext<{
       },
       ...seo({
         title:
-          'Sary | Photo, Photographe',
+          'io',
         description: `Sary est un site web de photographie qui met en valeur le travail d'un photographe talentueux. Découvrez des images captivantes et explorez la galerie pour trouver l'inspiration.`,
       }),
     ],
@@ -42,7 +42,7 @@ export const Route = createRootRouteWithContext<{
       {
         rel: 'apple-touch-icon',
         sizes: '180x180',
-        href: '/apple-touch-icon.png',
+        href: '/logo.png',
       },
       {
         rel: 'icon',
