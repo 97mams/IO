@@ -1,56 +1,44 @@
 {
-  "name": "io",
+  "name": "tanstack-start-example-convex-trellaux",
   "private": true,
+  "sideEffects": false,
   "type": "module",
-  "imports": {
-    "#/*": "./src/*"
-  },
   "scripts": {
-    "dev": "vite dev --port 3000",
-    "generate-routes": "vite build",
-    "build": "vite build",
+    "dev": "npx convex dev --once && concurrently -r npm:dev:web npm:dev:db",
+    "dev:web": "vite dev",
+    "dev:db": "convex dev --run board:seed",
+    "build": "vite build && tsc --noEmit",
     "preview": "vite preview",
-    "lint": "eslint",
-    "format": "prettier --write . && eslint --fix",
-    "check": "prettier --check ."
+    "start": "pnpx srvx --prod -s ../client dist/server/server.js"
   },
   "dependencies": {
-    "@convex-dev/react-query": "0.1.0",
-    "@tailwindcss/vite": "^4.1.18",
-    "@tanstack/react-devtools": "0.10.15",
-    "@tanstack/react-query": "5.108.7",
-    "@tanstack/react-query-devtools": "5.108.7",
-    "@tanstack/react-router": "1.171.0",
-    "@tanstack/react-router-devtools": "1.167.5",
-    "@tanstack/react-router-ssr-query": "1.167.3",
-    "@tanstack/react-start": "1.170.1",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "convex": "^1.32.0",
-    "lucide-react": "^0.577.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "tailwind-merge": "^3.0.2",
-    "tailwindcss": "^4.1.18",
-    "tw-animate-css": "^1.3.6"
+    "@convex-dev/react-query": "0.0.0-alpha.8",
+    "@tanstack/react-query": "^5.102.0",
+    "@tanstack/react-query-devtools": "^5.90.0",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-router-devtools": "^1.167.5",
+    "@tanstack/react-router-ssr-query": "^1.167.3",
+    "@tanstack/react-start": "^1.170.1",
+    "concurrently": "^8.2.2",
+    "convex": "^1.19.0",
+    "ky": "^1.7.4",
+    "msw": "^2.7.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hot-toast": "^2.5.1",
+    "redaxios": "^0.5.1",
+    "tailwind-merge": "^3.6.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@tailwindcss/typography": "^0.5.16",
-    "@tanstack/devtools-vite": "0.8.7",
-    "@tanstack/eslint-config": "0.5.0",
-    "@types/node": "^22.10.2",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/node": "22.10.2",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^6.0.1",
-    "eslint": "^9.20.0",
-    "prettier": "^3.8.1",
-    "typescript": "^6.0.2",
-    "vite": "^8.0.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "lightningcss"
-    ]
+    "tailwindcss": "^4.2.2",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.0.14"
   }
 }

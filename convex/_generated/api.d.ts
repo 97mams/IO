@@ -13,7 +13,8 @@ import type {
   FilterApi,
   FunctionReference,
 } from 'convex/server'
-import type * as todos from '../todos.js'
+import type * as board from '../board.js'
+import type * as crons from '../crons.js'
 
 /**
  * A utility for referencing Convex functions in your app's API.
@@ -24,7 +25,8 @@ import type * as todos from '../todos.js'
  * ```
  */
 declare const fullApi: ApiFromModules<{
-  todos: typeof todos
+  board: typeof board
+  crons: typeof crons
 }>
 export declare const api: FilterApi<
   typeof fullApi,
