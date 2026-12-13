@@ -33,8 +33,8 @@ export const Route = createRootRouteWithContext<{
       },
       ...seo({
         title:
-          'TanStack Start | Type-Safe, Client-First, Full-Stack React Framework',
-        description: `TanStack Start is a type-safe, client-first, full-stack React framework. `,
+          'Sary | Photo, Photographe',
+        description: `Sary est un site web de photographie qui met en valeur le travail d'un photographe talentueux. Découvrez des images captivantes et explorez la galerie pour trouver l'inspiration.`,
       }),
     ],
     links: [
