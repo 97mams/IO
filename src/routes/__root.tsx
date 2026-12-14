@@ -9,7 +9,6 @@ import {
   createRootRouteWithContext,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
-import { ImageIcon } from 'lucide-react'
 import * as React from 'react'
 import { Toaster } from '~/components/ui/sonner'
 import appCss from '~/styles/app.css?url'
@@ -23,11 +22,27 @@ export const Route = createRootRouteWithContext<{
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       ...seo({
-        title: "Sary — partage d'images",
+        title: "io — partage d'images",
         description: 'Téléversez, partagez et téléchargez vos images.',
       }),
     ],
-    links: [{ rel: 'stylesheet', href: appCss }],
+    links: [
+      { rel: 'stylesheet', href: appCss },
+      {
+        rel: 'icon',
+        type: 'image/png',
+        sizes: '16x16',
+        href: '/favicon-16x16.png',
+      },
+      {
+        rel: 'icon',
+        type: 'image/png',
+        sizes: '32x32',
+        href: '/favicon-32x32.png',
+      },
+      { rel: 'apple-touch-icon', href: '/favicon.png' },
+      { rel: 'icon', href: '/favicon.ico' },
+    ],
   }),
   notFoundComponent: () => <NotFoundPage />,
   component: RootComponent,
@@ -51,8 +66,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <header className="border-b bg-background/95 backdrop-blur">
           <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
             <Link to="/" className="flex items-center gap-2 font-semibold">
-              <ImageIcon className="size-5" />
-              Sary
+              <img
+                src="/io.png"
+                alt="io"
+                className="h-11 w-auto object-contain"
+              />
               <span className="text-muted-foreground hidden text-sm font-normal sm:inline">
                 partage d'images
               </span>
