@@ -8,9 +8,8 @@
  * @module
  */
 
-import type * as board from "../board.js";
-import type * as crons from "../crons.js";
-import type * as invariant from "../invariant.js";
+import type * as http from "../http.js";
+import type * as images from "../images.js";
 
 import type {
   ApiFromModules,
@@ -19,9 +18,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  board: typeof board;
-  crons: typeof crons;
-  invariant: typeof invariant;
+  http: typeof http;
+  images: typeof images;
 }>;
 
 /**
