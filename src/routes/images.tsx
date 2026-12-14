@@ -6,8 +6,8 @@ import { seo } from '~/utils/seo'
 export const Route = createFileRoute('/images')({
   head: () => ({
     meta: seo({
-      title: 'Gallery — Sary',
-      description: 'Browse, upload and download shared images.',
+      title: 'Galerie — Sary',
+      description: 'Parcourez, téléversez et téléchargez les images partagées.',
     }),
   }),
   pendingComponent: GallerySkeleton,
