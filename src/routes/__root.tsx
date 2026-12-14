@@ -23,8 +23,8 @@ export const Route = createRootRouteWithContext<{
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       ...seo({
-        title: 'Sary — image sharing',
-        description: 'Upload, share and download your images.',
+        title: "Sary — partage d'images",
+        description: 'Téléversez, partagez et téléchargez vos images.',
       }),
     ],
     links: [{ rel: 'stylesheet', href: appCss }],
@@ -43,7 +43,7 @@ function RootComponent() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <head>
         <HeadContent />
       </head>
@@ -54,7 +54,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
               <ImageIcon className="size-5" />
               Sary
               <span className="text-muted-foreground hidden text-sm font-normal sm:inline">
-                image sharing
+                partage d'images
               </span>
             </Link>
             <nav>
@@ -63,7 +63,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                 className="text-muted-foreground hover:text-foreground text-sm font-medium transition-colors"
                 activeProps={{ className: 'text-foreground' }}
               >
-                Gallery
+                Galerie
               </Link>
             </nav>
           </div>
@@ -89,8 +89,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 function NotFoundPage() {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-2 text-center">
-      <p className="text-muted-foreground text-sm">Error 404</p>
-      <h1 className="text-3xl font-semibold">Page not found</h1>
+      <p className="text-muted-foreground text-sm">Erreur 404</p>
+      <h1 className="text-3xl font-semibold">Page introuvable</h1>
     </div>
   )
 }
