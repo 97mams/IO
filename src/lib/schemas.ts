@@ -25,21 +25,21 @@ export type ImageMetadata = z.infer<typeof imageMetadataSchema>
 
 /** Validated by the upload dialog before any network request is made. */
 export const uploadFormSchema = z.object({
-  title: z.string().trim().min(1, 'Give the image a title.').max(80),
+  title: z.string().trim().min(1, "Donnez un titre à l'image.").max(80),
   file: z.custom<File>(
     (value) => value instanceof File,
-    'Please choose an image file.',
+    'Veuillez choisir un fichier image.',
   ),
 })
 
 /** Check a browser File before asking Convex for an upload URL. */
 export function validateImageFile(file: File): string | null {
-  if (!(file instanceof File)) return 'Please choose an image file.'
+  if (!(file instanceof File)) return 'Veuillez choisir un fichier image.'
   if (!allowedMimeTypes.includes(file.type as AllowedMimeType)) {
-    return 'Unsupported format. Use PNG, JPEG, WebP, GIF or AVIF.'
+    return "Format non pris en charge. Utilisez PNG, JPEG, WebP, GIF ou AVIF."
   }
-  if (file.size === 0) return 'This file is empty.'
-  if (file.size > MAX_IMAGE_SIZE) return 'The image must be smaller than 10 MB.'
+  if (file.size === 0) return 'Ce fichier est vide.'
+  if (file.size > MAX_IMAGE_SIZE) return "L'image doit faire moins de 10 Mo."
   return null
 }
 
