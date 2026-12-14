@@ -1,73 +1,35 @@
 /// <reference types="vite/client" />
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools/production'
+import type { QueryClient } from '@tanstack/react-query'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import {
+  HeadContent,
   Link,
   Outlet,
-  createRootRouteWithContext,
-  useRouterState,
-  HeadContent,
   Scripts,
+  createRootRouteWithContext,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
+import { ImageIcon } from 'lucide-react'
 import * as React from 'react'
-import { Toaster } from 'react-hot-toast'
-import type { QueryClient } from '@tanstack/react-query'
-import { DefaultCatchBoundary } from '~/components/DefaultCatchBoundary'
-import { IconLink } from '~/components/IconLink'
-import { NotFound } from '~/components/NotFound'
+import { Toaster } from '~/components/ui/sonner'
 import appCss from '~/styles/app.css?url'
 import { seo } from '~/utils/seo'
-import { Loader } from '~/components/Loader'
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient
 }>()({
   head: () => ({
     meta: [
-      {
-        charSet: 'utf-8',
-      },
-      {
-        name: 'viewport',
-        content: 'width=device-width, initial-scale=1',
-      },
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       ...seo({
-        title:
-          'io',
-        description: `Sary est un site web de photographie qui met en valeur le travail d'un photographe talentueux. Découvrez des images captivantes et explorez la galerie pour trouver l'inspiration.`,
+        title: 'Sary — image sharing',
+        description: 'Upload, share and download your images.',
       }),
     ],
-    links: [
-      { rel: 'stylesheet', href: appCss },
-      {
-        rel: 'apple-touch-icon',
-        sizes: '180x180',
-        href: '/logo.png',
-      },
-      {
-        rel: 'icon',
-        type: 'image/png',
-        sizes: '32x32',
-        href: '/favicon-32x32.png',
-      },
-      {
-        rel: 'icon',
-        type: 'image/png',
-        sizes: '16x16',
-        href: '/favicon-16x16.png',
-      },
-      { rel: 'manifest', href: '/site.webmanifest', color: '#fffff' },
-      { rel: 'icon', href: '/favicon.ico' },
-    ],
+    links: [{ rel: 'stylesheet', href: appCss }],
   }),
-  errorComponent: (props) => {
-    return (
-      <RootDocument>
-        <DefaultCatchBoundary {...props} />
-      </RootDocument>
-    )
-  },
-  notFoundComponent: () => <NotFound />,
+  notFoundComponent: () => <NotFoundPage />,
   component: RootComponent,
 })
 
@@ -81,76 +43,54 @@ function RootComponent() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html>
+    <html lang="en">
       <head>
         <HeadContent />
       </head>
-      <body>
-        <div className="h-screen flex flex-col min-h-0">
-          <div className="bg-slate-900 border-b border-slate-800 flex items-center justify-between py-4 px-8 box-border">
-            <div className="flex items-center gap-4">
-              <div>
-                <Link to="/" className="block leading-tight">
-                  <div className="font-black text-2xl text-white">Trellaux</div>
-                  <div className="text-slate-500">a TanStack Demo</div>
-                </Link>
-              </div>
-              <LoadingIndicator />
-            </div>
-            <div className="flex items-center gap-6">
-              {/* <label
-                htmlFor="countries"
-                className="block text-sm font-medium text-gray-900 dark:text-white"
+      <body className="min-h-screen antialiased">
+        <header className="border-b bg-background/95 backdrop-blur">
+          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <Link to="/" className="flex items-center gap-2 font-semibold">
+              <ImageIcon className="size-5" />
+              Sary
+              <span className="text-muted-foreground hidden text-sm font-normal sm:inline">
+                image sharing
+              </span>
+            </Link>
+            <nav>
+              <Link
+                to="/images"
+                className="text-muted-foreground hover:text-foreground text-sm font-medium transition-colors"
+                activeProps={{ className: 'text-foreground' }}
               >
-                Delay
-              </label>
-              <select
-                className="border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                onChange={(event) => {
-                  // setExtraDelay(Number(event.currentTarget.value))
-                }}
-                defaultValue="0"
-              >
-                <option value="0">None</option>
-                <option value="100">100</option>
-                <option value="500">500</option>
-                <option value="2000">2000</option>
-              </select> */}
-              <IconLink
-                href="https://github.com/TanStack/router/tree/main/examples/react/start-trellaux"
-                label="Source"
-                icon="/github-mark-white.png"
-              />
-              <IconLink
-                href="https://tanstack.com"
-                icon="/tanstack.png"
-                label="TanStack"
-              />
-            </div>
+                Gallery
+              </Link>
+            </nav>
           </div>
+        </header>
 
-          <div className="grow min-h-0 h-full flex flex-col">
-            {children}
-            <Toaster />
-          </div>
-        </div>
-        <ReactQueryDevtools />
-        <TanStackRouterDevtools position="bottom-right" />
+        <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          {children}
+        </main>
+
+        <Toaster />
+        {import.meta.env.DEV && (
+          <>
+            <ReactQueryDevtools />
+            <TanStackRouterDevtools position="bottom-right" />
+          </>
+        )}
         <Scripts />
       </body>
     </html>
   )
 }
 
-function LoadingIndicator() {
-  const isLoading = useRouterState({ select: (s) => s.isLoading })
+function NotFoundPage() {
   return (
-    <div
-      className={`h-12 transition-all duration-300 ${
-        isLoading ? `opacity-100 delay-300` : `opacity-0 delay-0`
-      }`}
-    >
-      <Loader />
+    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-2 text-center">
+      <p className="text-muted-foreground text-sm">Error 404</p>
+      <h1 className="text-3xl font-semibold">Page not found</h1>
     </div>
   )
 }
