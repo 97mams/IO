@@ -7,8 +7,8 @@ import { seo } from '~/utils/seo'
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: seo({
-      title: 'Sary — image sharing',
-      description: 'Upload, share and download your images.',
+      title: "Sary — partage d'images",
+      description: 'Téléversez, partagez et téléchargez vos images.',
     }),
   }),
   component: Home,
@@ -22,15 +22,15 @@ function Home() {
           TanStack Start · Convex · shadcn/ui
         </span>
         <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-          Share your images, simply.
+          Partagez vos images, simplement.
         </h1>
         <p className="text-muted-foreground max-w-xl text-lg">
-          Upload a picture, collect everything in one gallery and download any
-          image in a single click.
+          Téléversez une image, retrouvez-les toutes dans une galerie et
+          téléchargez celle que vous voulez en un clic.
         </p>
         <Button asChild size="lg">
           <Link to="/images">
-            Open the gallery
+            Ouvrir la galerie
             <ArrowRight />
           </Link>
         </Button>
@@ -39,18 +39,18 @@ function Home() {
       <section className="grid w-full max-w-3xl gap-4 sm:grid-cols-3">
         <Feature
           icon={<ImagePlus className="size-5" />}
-          title="Upload"
-          description="PNG, JPEG, WebP, GIF or AVIF up to 10 MB."
+          title="Téléverser"
+          description="PNG, JPEG, WebP, GIF ou AVIF, jusqu'à 10 Mo."
         />
         <Feature
           icon={<Share2 className="size-5" />}
-          title="Share"
-          description="Every image lives in a common gallery."
+          title="Partager"
+          description="Toutes les images sont réunies dans une galerie commune."
         />
         <Feature
           icon={<Download className="size-5" />}
-          title="Download"
-          description="Save the original file with one click."
+          title="Télécharger"
+          description="Enregistrez le fichier original en un clic."
         />
       </section>
     </div>
