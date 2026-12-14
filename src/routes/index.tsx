@@ -7,7 +7,7 @@ import { seo } from '~/utils/seo'
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: seo({
-      title: "Sary — partage d'images",
+      title: "io — partage d'images",
       description: 'Téléversez, partagez et téléchargez vos images.',
     }),
   }),
@@ -18,6 +18,11 @@ function Home() {
   return (
     <div className="flex flex-col items-center gap-12 py-12 text-center">
       <section className="flex max-w-2xl flex-col items-center gap-6">
+        <img
+          src="/logo.png"
+          alt="io"
+          className="h-20 w-20 rounded-xl object-cover shadow-sm"
+        />
         <span className="bg-secondary text-secondary-foreground rounded-full px-3 py-1 text-xs font-medium">
           TanStack Start · Convex · shadcn/ui
         </span>
