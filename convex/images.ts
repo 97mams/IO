@@ -52,7 +52,7 @@ export const save = mutation({
 
     const fileMetadata = await ctx.db.system.get('_storage', storageId)
     if (!fileMetadata) {
-      throw new Error('The uploaded file could not be found.')
+      throw new Error("Le fichier téléversé est introuvable.")
     }
 
     return await ctx.db.insert('images', {
