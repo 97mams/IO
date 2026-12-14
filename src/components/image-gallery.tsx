@@ -57,9 +57,9 @@ export function ImageGallery() {
     try {
       await remove.mutateAsync({ id })
       await refresh()
-      toast.success('Image deleted')
+      toast.success('Image supprimée')
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Delete failed')
+      toast.error(error instanceof Error ? error.message : 'Échec de la suppression')
     }
   }
 
@@ -67,11 +67,11 @@ export function ImageGallery() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Gallery</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Galerie</h1>
           <p className="text-muted-foreground mt-1 text-sm">
             {images.length === 0
-              ? 'No images yet — upload the first one.'
-              : `${images.length} image${images.length === 1 ? '' : 's'} shared`}
+              ? "Aucune image pour l'instant — téléversez la première."
+              : `${images.length} image${images.length === 1 ? '' : 's'} partagée${images.length === 1 ? '' : 's'}`}
           </p>
         </div>
         <UploadDialog />
@@ -80,9 +80,9 @@ export function ImageGallery() {
       {images.length === 0 ? (
         <div className="bg-card flex min-h-64 flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-10 text-center">
           <ImagePlus className="text-muted-foreground size-10" />
-          <h2 className="text-lg font-semibold">Your gallery is empty</h2>
+          <h2 className="text-lg font-semibold">Votre galerie est vide</h2>
           <p className="text-muted-foreground max-w-sm text-sm">
-            Upload an image to share it with everyone using this app.
+            Téléversez une image pour la partager avec tous les utilisateurs de cette application.
           </p>
         </div>
       ) : (
@@ -102,7 +102,7 @@ export function ImageGallery() {
                   />
                 ) : (
                   <div className="text-muted-foreground flex size-full items-center justify-center text-sm">
-                    Preview unavailable
+                    Aperçu indisponible
                   </div>
                 )}
               </div>
@@ -120,14 +120,14 @@ export function ImageGallery() {
                 <Button asChild variant="outline" size="sm">
                   <a href={getDownloadUrl(image.storageId)} download={image.fileName}>
                     <Download />
-                    Download
+                    Télécharger
                   </a>
                 </Button>
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  aria-label={`Delete ${image.title}`}
+                  aria-label={`Supprimer ${image.title}`}
                   disabled={remove.isPending}
                   onClick={() => handleDelete(image._id)}
                 >
@@ -195,7 +195,7 @@ function UploadDialog() {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!file) {
-      setError('Please choose an image file.')
+      setError('Veuillez choisir un fichier image.')
       return
     }
 
@@ -212,7 +212,7 @@ function UploadDialog() {
         body: input.file,
       })
       if (!response.ok) {
-        throw new Error(`Upload failed (${response.status})`)
+        throw new Error(`Échec du téléversement (${response.status})`)
       }
 
       const { storageId } = (await response.json()) as { storageId: string }
@@ -226,11 +226,11 @@ function UploadDialog() {
       })
 
       await queryClient.invalidateQueries({ queryKey: imagesQuery.queryKey })
-      toast.success('Image uploaded')
+      toast.success('Image téléversée')
       setOpen(false)
       reset()
     } catch (caught) {
-      const message = caught instanceof Error ? caught.message : 'Upload failed'
+      const message = caught instanceof Error ? caught.message : 'Échec du téléversement'
       setError(message)
       toast.error(message)
     } finally {
@@ -243,20 +243,20 @@ function UploadDialog() {
       <DialogTrigger asChild>
         <Button>
           <ImagePlus />
-          Upload image
+          Téléverser une image
         </Button>
       </DialogTrigger>
       <DialogContent>
         <form onSubmit={handleSubmit} className="space-y-4">
           <DialogHeader>
-            <DialogTitle>Upload an image</DialogTitle>
+            <DialogTitle>Téléverser une image</DialogTitle>
             <DialogDescription>
-              PNG, JPEG, WebP, GIF or AVIF, up to 10 MB.
+              PNG, JPEG, WebP, GIF ou AVIF, jusqu'à 10 Mo.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-2">
-            <Label htmlFor="image-file">Image file</Label>
+            <Label htmlFor="image-file">Fichier image</Label>
             <Input
               id="image-file"
               type="file"
@@ -266,19 +266,19 @@ function UploadDialog() {
             {preview && (
               <img
                 src={preview}
-                alt="Selected image preview"
+                alt="Aperçu de l'image sélectionnée"
                 className="bg-muted h-36 w-full rounded-md object-contain"
               />
             )}
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="image-title">Title</Label>
+            <Label htmlFor="image-title">Titre</Label>
             <Input
               id="image-title"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
-              placeholder="e.g. Sunset over the bay"
+              placeholder="ex. Coucher de soleil sur la baie"
               maxLength={80}
             />
           </div>
@@ -291,11 +291,11 @@ function UploadDialog() {
               variant="outline"
               onClick={() => handleOpenChange(false)}
             >
-              Cancel
+              Annuler
             </Button>
             <Button type="submit" disabled={!file || isUploading}>
               {isUploading && <Loader2 className="animate-spin" />}
-              {isUploading ? 'Uploading…' : 'Upload'}
+              {isUploading ? 'Téléversement…' : 'Téléverser'}
             </Button>
           </DialogFooter>
         </form>
