@@ -6,7 +6,7 @@ import { seo } from '~/utils/seo'
 export const Route = createFileRoute('/images')({
   head: () => ({
     meta: seo({
-      title: 'Galerie — Sary',
+      title: 'Galerie — io',
       description: 'Parcourez, téléversez et téléchargez les images partagées.',
     }),
   }),
