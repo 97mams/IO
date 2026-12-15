@@ -6,6 +6,15 @@ import { ImageIcon } from 'lucide-react'
 
 const imagesQuery = convexQuery(api.images.list, {})
 
+/** Motif bento répété sur la grille : une grande image, puis des formats variés. */
+const bentoSpans = [
+  'col-span-2 row-span-2',
+  'col-span-1 row-span-2',
+  'col-span-2 row-span-1',
+  'col-span-1 row-span-1',
+  'col-span-1 row-span-1',
+]
+
 export function PortfolioGallery() {
   const { data: images } = useSuspenseQuery(imagesQuery)
 
@@ -40,27 +49,30 @@ export function PortfolioGallery() {
             </Link>
           </div>
         ) : (
-          <div className="mt-14 columns-1 gap-6 sm:columns-2 lg:columns-3">
+          <div className="mt-14 grid auto-rows-[140px] grid-flow-row-dense grid-cols-2 gap-3 sm:auto-rows-[200px] sm:grid-cols-4 sm:gap-4">
             {images.map((image, index) => (
-              <figure key={image._id} className="mb-6 break-inside-avoid">
-                <div className="bg-paper overflow-hidden border border-ink/10">
-                  {image.url ? (
-                    <img
-                      src={image.url}
-                      alt={image.title}
-                      loading="lazy"
-                      className="h-auto w-full transition-transform duration-500 hover:scale-[1.02]"
-                    />
-                  ) : (
-                    <div className="text-ink/50 flex aspect-square items-center justify-center text-sm">
-                      Aperçu indisponible
-                    </div>
-                  )}
-                </div>
-                <figcaption className="mt-3 flex items-baseline justify-between gap-4">
-                  <span className="font-serif text-lg">{image.title}</span>
-                  <span className="text-[11px] tracking-[0.2em] text-ink/40 uppercase">
-                    {String(index + 1).padStart(2, '0')}
+              <figure
+                key={image._id}
+                className={`group relative overflow-hidden border border-ink/10 ${bentoSpans[index % bentoSpans.length]}`}
+              >
+                {image.url ? (
+                  <img
+                    src={image.url}
+                    alt={image.title}
+                    loading="lazy"
+                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="text-ink/50 flex size-full items-center justify-center text-sm">
+                    Aperçu indisponible
+                  </div>
+                )}
+                <span className="absolute top-3 left-3 rounded-full bg-ink/50 px-2 py-1 text-[11px] tracking-[0.2em] text-paper backdrop-blur-sm">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent px-4 pt-10 pb-4 text-paper">
+                  <span className="font-serif text-base leading-tight sm:text-lg">
+                    {image.title}
                   </span>
                 </figcaption>
               </figure>
