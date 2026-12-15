@@ -15,12 +15,16 @@ export const Route = createFileRoute('/images')({
 })
 
 function ImagesPage() {
-  return <ImageGallery />
+  return (
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <ImageGallery />
+    </div>
+  )
 }
 
 function GallerySkeleton() {
   return (
-    <div className="space-y-8">
+    <div className="mx-auto w-full max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex items-center justify-between">
         <div className="space-y-2">
           <Skeleton className="h-8 w-40" />
