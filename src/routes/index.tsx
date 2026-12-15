@@ -62,50 +62,48 @@ function Home() {
   return (
     <>
       <section id="top" className="relative overflow-hidden px-5 pt-16 pb-16 sm:px-8 sm:pt-24 sm:pb-24">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 right-0 -mr-10 select-none font-serif text-[34vw] leading-none text-ink/[0.035]"
-          >
-            io
+        <div className="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-end">
+          <div>
+            <img
+              src="/io.png"
+              alt="Logo io"
+              className="mb-10 h-16 w-auto object-contain sm:h-20"
+            />
+            <p className="mb-8 flex items-center gap-3 text-[11px] font-medium tracking-[0.25em] text-ink/55 uppercase">
+              <span className="bg-ink/40 inline-block h-px w-10" />
+              Photographe d’événements
+            </p>
+            <h1 className="font-serif text-[clamp(3.6rem,11vw,9.5rem)] leading-[0.88] tracking-[-0.045em]">
+              Les instants
+              <br />
+              <span className="font-normal italic">qui restent.</span>
+            </h1>
+          </div>
+
+          <div className="flex flex-col items-start gap-8 lg:pb-3">
+            <p className="max-w-md text-lg leading-relaxed text-ink/70">
+              Nous sommes un studio de photographie dédié aux événements de
+              vie. Mariages, anniversaires et célébrations : nous gardons une
+              trace de ce qui compte vraiment.
+            </p>
+            <a
+              href="mailto:bonjour@io.studio"
+              className="group inline-flex items-center gap-3 border-b border-ink pb-2 text-sm font-medium tracking-wide transition-colors hover:border-clay hover:text-clay"
+            >
+              Parlons de votre événement
+              <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-16 flex max-w-7xl items-center justify-between border-t border-ink/15 pt-5 text-[11px] tracking-[0.2em] text-ink/50 uppercase">
+          <span>Paris & partout ailleurs</span>
+          <span className="hidden items-center gap-2 sm:flex">
+            Défiler <ArrowDownRight className="size-3" />
           </span>
-  
-          <div className="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-end">
-            <div>
-              <p className="mb-8 flex items-center gap-3 text-[11px] font-medium tracking-[0.25em] text-ink/55 uppercase">
-                <span className="bg-ink/40 inline-block h-px w-10" />
-                Photographe d’événements
-              </p>
-              <h1 className="font-serif text-[clamp(3.6rem,11vw,9.5rem)] leading-[0.88] tracking-[-0.045em]">
-                Les instants
-                <br />
-                <span className="font-normal italic">qui restent.</span>
-              </h1>
-            </div>
-  
-            <div className="flex flex-col items-start gap-8 lg:pb-3">
-              <p className="max-w-md text-lg leading-relaxed text-ink/70">
-                Nous sommes un studio de photographie dédié aux événements de
-                vie. Mariages, anniversaires et célébrations : nous gardons une
-                trace de ce qui compte vraiment.
-              </p>
-              <a
-                href="mailto:bonjour@io.studio"
-                className="group inline-flex items-center gap-3 border-b border-ink pb-2 text-sm font-medium tracking-wide transition-colors hover:border-clay hover:text-clay"
-              >
-                Parlons de votre événement
-                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </div>
-          </div>
-  
-          <div className="mx-auto mt-16 flex max-w-7xl items-center justify-between border-t border-ink/15 pt-5 text-[11px] tracking-[0.2em] text-ink/50 uppercase">
-            <span>Paris & partout ailleurs</span>
-            <span className="hidden items-center gap-2 sm:flex">
-              Défiler <ArrowDownRight className="size-3" />
-            </span>
-            <span>Toute l’année</span>
-          </div>
-        </section>
+          <span>Toute l’année</span>
+        </div>
+      </section>
 
       <section id="evenements" className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-7xl">
