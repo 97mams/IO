@@ -97,7 +97,7 @@ function Home() {
         </div>
 
         <div className="mx-auto mt-16 flex max-w-7xl items-center justify-between border-t border-ink/15 pt-5 text-[11px] tracking-[0.2em] text-ink/50 uppercase">
-          <span>Paris & partout ailleurs</span>
+          <span>Tana & partout ailleurs</span>
           <span className="hidden items-center gap-2 sm:flex">
             Défiler <ArrowDownRight className="size-3" />
           </span>
@@ -190,7 +190,7 @@ function Home() {
               href="mailto:bonjour@io.studio"
               className="group inline-flex items-center gap-4 border-b border-paper/40 pb-2 font-serif text-2xl transition-colors hover:border-paper sm:text-4xl"
             >
-              bonjour@io.studio
+              io.contact@gmail.com
               <ArrowUpRight className="size-6 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>

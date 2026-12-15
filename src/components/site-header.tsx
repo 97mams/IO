@@ -1,10 +1,12 @@
+import { Link } from '@tanstack/react-router'
+
 export function SiteHeader() {
   return (
     <header className="mx-auto max-w-7xl px-5 sm:px-8">
       <div className="flex items-center justify-between border-b border-ink/15 py-6">
-        <a href="#top" className="font-serif text-3xl font-semibold tracking-tight">
-          io<span className="text-clay">.</span>
-        </a>
+        <Link to="/">
+          <img src="/Logo2.png" alt="logo" className="h-8 w-10 object-contain" />
+        </Link>
         <nav className="hidden items-center gap-8 text-[11px] font-medium tracking-[0.2em] uppercase sm:flex">
           <a
             href="#evenements"
@@ -12,6 +14,13 @@ export function SiteHeader() {
           >
             Événements
           </a>
+          <Link
+            to="/portfolio"
+            className="text-ink/60 transition-colors hover:text-ink"
+            activeProps={{ className: 'text-ink' }}
+          >
+            Réalisations
+          </Link>
           <a
             href="#approche"
             className="text-ink/60 transition-colors hover:text-ink"
