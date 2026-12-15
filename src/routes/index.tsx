@@ -60,44 +60,15 @@ const principles = [
 
 function Home() {
   return (
-    <div className="bg-paper text-ink">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex items-center justify-between border-b border-ink/15 py-6">
-          <a href="#top" className="font-serif text-3xl font-semibold tracking-tight">
-            io<span className="text-clay">.</span>
-          </a>
-          <nav className="hidden items-center gap-8 text-[11px] font-medium tracking-[0.2em] uppercase sm:flex">
-            <a
-              href="#evenements"
-              className="text-ink/60 transition-colors hover:text-ink"
-            >
-              Événements
-            </a>
-            <a
-              href="#approche"
-              className="text-ink/60 transition-colors hover:text-ink"
-            >
-              Approche
-            </a>
-          </nav>
-          <a
-            href="mailto:bonjour@io.studio"
-            className="border-ink/40 hover:border-ink border-b pb-0.5 text-[11px] font-medium tracking-[0.2em] uppercase transition-colors"
-          >
-            Contact
-          </a>
-        </div>
-      </div>
-
-      <main>
-        <section id="top" className="relative overflow-hidden px-5 pt-16 pb-16 sm:px-8 sm:pt-24 sm:pb-24">
+    <>
+      <section id="top" className="relative overflow-hidden px-5 pt-16 pb-16 sm:px-8 sm:pt-24 sm:pb-24">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 right-0 -mr-10 select-none font-serif text-[34vw] leading-none text-ink/[0.035]"
           >
             io
           </span>
-
+  
           <div className="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-end">
             <div>
               <p className="mb-8 flex items-center gap-3 text-[11px] font-medium tracking-[0.25em] text-ink/55 uppercase">
@@ -110,7 +81,7 @@ function Home() {
                 <span className="font-normal italic">qui restent.</span>
               </h1>
             </div>
-
+  
             <div className="flex flex-col items-start gap-8 lg:pb-3">
               <p className="max-w-md text-lg leading-relaxed text-ink/70">
                 Nous sommes un studio de photographie dédié aux événements de
@@ -126,7 +97,7 @@ function Home() {
               </a>
             </div>
           </div>
-
+  
           <div className="mx-auto mt-16 flex max-w-7xl items-center justify-between border-t border-ink/15 pt-5 text-[11px] tracking-[0.2em] text-ink/50 uppercase">
             <span>Paris & partout ailleurs</span>
             <span className="hidden items-center gap-2 sm:flex">
@@ -136,105 +107,97 @@ function Home() {
           </div>
         </section>
 
-        <section id="evenements" className="px-5 py-16 sm:px-8 sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <p className="mb-6 text-[11px] font-medium tracking-[0.25em] text-ink/50 uppercase">
-              01 / Notre niche
-            </p>
-            <h2 className="font-serif text-4xl tracking-tight sm:text-6xl">
-              Ce que nous photographions
-            </h2>
+      <section id="evenements" className="px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-7xl">
+          <p className="mb-6 text-[11px] font-medium tracking-[0.25em] text-ink/50 uppercase">
+            01 / Notre niche
+          </p>
+          <h2 className="font-serif text-4xl tracking-tight sm:text-6xl">
+            Ce que nous photographions
+          </h2>
 
-            <div className="mt-12 border-t border-ink/15">
-              {events.map((event) => (
-                <div
-                  key={event.number}
-                  className="group grid gap-2 border-b border-ink/15 py-7 transition-colors sm:grid-cols-[auto_1fr_1.2fr] sm:items-baseline sm:gap-8 sm:py-9"
-                >
-                  <span className="text-[11px] tracking-[0.2em] text-clay">
-                    {event.number}
-                  </span>
-                  <h3 className="font-serif text-3xl tracking-tight transition-transform group-hover:translate-x-1 sm:text-4xl">
-                    {event.title}
+          <div className="mt-12 border-t border-ink/15">
+            {events.map((event) => (
+              <div
+                key={event.number}
+                className="group grid gap-2 border-b border-ink/15 py-7 transition-colors sm:grid-cols-[auto_1fr_1.2fr] sm:items-baseline sm:gap-8 sm:py-9"
+              >
+                <span className="text-[11px] tracking-[0.2em] text-clay">
+                  {event.number}
+                </span>
+                <h3 className="font-serif text-3xl tracking-tight transition-transform group-hover:translate-x-1 sm:text-4xl">
+                  {event.title}
+                </h3>
+                <p className="max-w-md text-sm leading-relaxed text-ink/60">
+                  {event.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="approche" className="px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2 lg:gap-24">
+          <div>
+            <p className="mb-6 text-[11px] font-medium tracking-[0.25em] text-ink/50 uppercase">
+              02 / Notre approche
+            </p>
+            <blockquote className="font-serif text-3xl leading-[1.2] tracking-tight sm:text-4xl lg:text-5xl">
+              « Être là au bon instant, sans jamais interrompre votre
+              histoire. »
+            </blockquote>
+            <span className="mt-8 block text-[11px] tracking-[0.2em] text-ink/45 uppercase">
+              La promesse io
+            </span>
+          </div>
+
+          <div className="divide-y divide-ink/15 border-t border-ink/15">
+            {principles.map((principle, index) => (
+              <div key={principle.title} className="grid grid-cols-[auto_1fr] gap-6 py-6 sm:gap-10">
+                <span className="pt-1 text-[11px] tracking-[0.2em] text-clay">
+                  0{index + 1}
+                </span>
+                <div>
+                  <h3 className="font-serif text-2xl tracking-tight">
+                    {principle.title}
                   </h3>
-                  <p className="max-w-md text-sm leading-relaxed text-ink/60">
-                    {event.description}
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/60">
+                    {principle.description}
                   </p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
-        </section>
-
-        <section id="approche" className="px-5 py-16 sm:px-8 sm:py-24">
-          <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2 lg:gap-24">
-            <div>
-              <p className="mb-6 text-[11px] font-medium tracking-[0.25em] text-ink/50 uppercase">
-                02 / Notre approche
-              </p>
-              <blockquote className="font-serif text-3xl leading-[1.2] tracking-tight sm:text-4xl lg:text-5xl">
-                « Être là au bon instant, sans jamais interrompre votre
-                histoire. »
-              </blockquote>
-              <span className="mt-8 block text-[11px] tracking-[0.2em] text-ink/45 uppercase">
-                La promesse io
-              </span>
-            </div>
-
-            <div className="divide-y divide-ink/15 border-t border-ink/15">
-              {principles.map((principle, index) => (
-                <div key={principle.title} className="grid grid-cols-[auto_1fr] gap-6 py-6 sm:gap-10">
-                  <span className="pt-1 text-[11px] tracking-[0.2em] text-clay">
-                    0{index + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-serif text-2xl tracking-tight">
-                      {principle.title}
-                    </h3>
-                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/60">
-                      {principle.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-ink text-paper px-5 py-20 sm:px-8 sm:py-28">
-          <div className="mx-auto max-w-7xl">
-            <p className="mb-6 text-[11px] font-medium tracking-[0.25em] text-paper/50 uppercase">
-              03 / Contact
-            </p>
-            <h2 className="font-serif text-[clamp(2.8rem,7vw,6rem)] leading-[0.95] tracking-[-0.035em]">
-              Votre journée,
-              <br />
-              <span className="font-normal italic">notre regard.</span>
-            </h2>
-
-            <div className="mt-14 flex flex-wrap items-end justify-between gap-10">
-              <p className="max-w-sm text-base leading-relaxed text-paper/60">
-                Un mariage, un anniversaire, une fête ? Écrivez-nous, on s’occupe
-                du reste.
-              </p>
-              <a
-                href="mailto:bonjour@io.studio"
-                className="group inline-flex items-center gap-4 border-b border-paper/40 pb-2 font-serif text-2xl transition-colors hover:border-paper sm:text-4xl"
-              >
-                bonjour@io.studio
-                <ArrowUpRight className="size-6 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="px-5 sm:px-8">
-        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 border-t border-ink/15 py-8 text-[11px] tracking-[0.2em] text-ink/45 uppercase">
-          <span>© {new Date().getFullYear()} io — photographie d’événements</span>
-          <span>Fait avec soin, pour les souvenirs.</span>
         </div>
-      </footer>
-    </div>
+      </section>
+
+      <section className="bg-ink text-paper px-5 py-20 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-7xl">
+          <p className="mb-6 text-[11px] font-medium tracking-[0.25em] text-paper/50 uppercase">
+            03 / Contact
+          </p>
+          <h2 className="font-serif text-[clamp(2.8rem,7vw,6rem)] leading-[0.95] tracking-[-0.035em]">
+            Votre journée,
+            <br />
+            <span className="font-normal italic">notre regard.</span>
+          </h2>
+
+          <div className="mt-14 flex flex-wrap items-end justify-between gap-10">
+            <p className="max-w-sm text-base leading-relaxed text-paper/60">
+              Un mariage, un anniversaire, une fête ? Écrivez-nous, on s’occupe
+              du reste.
+            </p>
+            <a
+              href="mailto:bonjour@io.studio"
+              className="group inline-flex items-center gap-4 border-b border-paper/40 pb-2 font-serif text-2xl transition-colors hover:border-paper sm:text-4xl"
+            >
+              bonjour@io.studio
+              <ArrowUpRight className="size-6 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

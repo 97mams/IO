@@ -9,6 +9,8 @@ import {
 } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 import * as React from 'react'
+import { SiteFooter } from '~/components/site-footer'
+import { SiteHeader } from '~/components/site-header'
 import { Toaster } from '~/components/ui/sonner'
 import appCss from '~/styles/app.css?url'
 import { seo } from '~/utils/seo'
@@ -62,8 +64,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="min-h-screen antialiased">
+      <body className="bg-paper text-ink min-h-screen antialiased">
+        <SiteHeader />
         <main>{children}</main>
+        <SiteFooter />
 
         <Toaster />
         {import.meta.env.DEV && (
