@@ -21,8 +21,7 @@ export function PortfolioGallery() {
   return (
     <div className="px-5 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-7xl">
-        <p className="mb-6 text-[11px] font-medium tracking-[0.25em] text-ink/50 uppercase">
-          Portfolio / Nos réalisations
+        <p className="mb-6 text-[11px] font-medium tracking-[0.25em] text-ink/50 uppercase">Nos réalisations
         </p>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h1 className="font-serif text-4xl tracking-tight sm:text-6xl">
@@ -53,7 +52,7 @@ export function PortfolioGallery() {
             {images.map((image, index) => (
               <figure
                 key={image._id}
-                className={`group relative overflow-hidden border border-ink/10 ${bentoSpans[index % bentoSpans.length]}`}
+                className={`group relative overflow-hidden rounded-lg border border-ink/10 ${bentoSpans[index % bentoSpans.length]}`}
               >
                 {image.url ? (
                   <img
@@ -67,14 +66,7 @@ export function PortfolioGallery() {
                     Aperçu indisponible
                   </div>
                 )}
-                <span className="absolute top-3 left-3 rounded-full bg-ink/50 px-2 py-1 text-[11px] tracking-[0.2em] text-paper backdrop-blur-sm">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent px-4 pt-10 pb-4 text-paper">
-                  <span className="font-serif text-base leading-tight sm:text-lg">
-                    {image.title}
-                  </span>
-                </figcaption>
+                
               </figure>
             ))}
           </div>
