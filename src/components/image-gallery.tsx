@@ -1,4 +1,4 @@
-import { convexQuery, useConvexMutation } from '@convex-dev/react-query'
+import { useConvexMutation } from '@convex-dev/react-query'
 import {
   useMutation,
   useQueryClient,
@@ -7,9 +7,11 @@ import {
 import { api } from 'convex/_generated/api'
 import type { Id } from 'convex/_generated/dataModel'
 import {
+  Check,
   Download,
   ImagePlus,
   Loader2,
+  RotateCcw,
   Trash2,
 } from 'lucide-react'
 import * as React from 'react'
@@ -39,8 +41,7 @@ import {
   uploadFormSchema,
   validateImageFile,
 } from '~/lib/schemas'
-
-const imagesQuery = convexQuery(api.images.list, {})
+import { approvedImagesQuery, imagesQuery } from '~/lib/queries'
 
 export function ImageGallery() {
   const queryClient = useQueryClient()
@@ -48,9 +49,17 @@ export function ImageGallery() {
 
   const removeImage = useConvexMutation(api.images.remove)
   const remove = useMutation({ mutationFn: removeImage })
+  const updateStatus = useConvexMutation(api.images.setStatus)
+  const setStatus = useMutation({ mutationFn: updateStatus })
+
+  const approvedCount = images.filter((image) => image.status === 'approved').length
+  const pendingCount = images.length - approvedCount
 
   async function refresh() {
-    await queryClient.invalidateQueries({ queryKey: imagesQuery.queryKey })
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: imagesQuery.queryKey }),
+      queryClient.invalidateQueries({ queryKey: approvedImagesQuery.queryKey }),
+    ])
   }
 
   async function handleDelete(id: Id<'images'>) {
@@ -63,6 +72,16 @@ export function ImageGallery() {
     }
   }
 
+  async function handleStatus(id: Id<'images'>, status: 'pending' | 'approved') {
+    try {
+      await setStatus.mutateAsync({ id, status })
+      await refresh()
+      toast.success(status === 'approved' ? 'Image traitée' : 'Image remise en attente')
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Échec de la mise à jour')
+    }
+  }
+
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -71,7 +90,7 @@ export function ImageGallery() {
           <p className="text-muted-foreground mt-1 text-sm">
             {images.length === 0
               ? "Aucune image pour l'instant — téléversez la première."
-              : `${images.length} image${images.length === 1 ? '' : 's'} partagée${images.length === 1 ? '' : 's'}`}
+              : `${images.length} image${images.length === 1 ? '' : 's'} · ${approvedCount} traitée${approvedCount === 1 ? '' : 's'} · ${pendingCount} en attente`}
           </p>
         </div>
         <UploadDialog />
@@ -108,9 +127,20 @@ export function ImageGallery() {
               </div>
 
               <CardHeader className="gap-1 p-4 pb-0">
-                <CardTitle className="truncate text-base">
-                  {image.title}
-                </CardTitle>
+                <div className="flex items-start justify-between gap-2">
+                  <CardTitle className="truncate text-base">
+                    {image.title}
+                  </CardTitle>
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium tracking-wide uppercase ${
+                      image.status === 'approved'
+                        ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
+                    }`}
+                  >
+                    {image.status === 'approved' ? 'Traité' : 'En attente'}
+                  </span>
+                </div>
                 <CardDescription className="truncate text-xs">
                   {image.fileName} · {formatBytes(image.size)}
                 </CardDescription>
@@ -123,16 +153,38 @@ export function ImageGallery() {
                     Télécharger
                   </a>
                 </Button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  aria-label={`Supprimer ${image.title}`}
-                  disabled={remove.isPending}
-                  onClick={() => handleDelete(image._id)}
-                >
-                  <Trash2 className="text-destructive" />
-                </Button>
+                <div className="flex items-center gap-1">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    title={
+                      image.status === 'approved'
+                        ? 'Remettre en attente'
+                        : 'Marquer comme traitée'
+                    }
+                    aria-label={`${image.status === 'approved' ? 'Remettre en attente' : 'Marquer comme traitée'} : ${image.title}`}
+                    disabled={setStatus.isPending}
+                    onClick={() =>
+                      handleStatus(
+                        image._id,
+                        image.status === 'approved' ? 'pending' : 'approved',
+                      )
+                    }
+                  >
+                    {image.status === 'approved' ? <RotateCcw /> : <Check className="text-emerald-600" />}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Supprimer ${image.title}`}
+                    disabled={remove.isPending}
+                    onClick={() => handleDelete(image._id)}
+                  >
+                    <Trash2 className="text-destructive" />
+                  </Button>
+                </div>
               </CardFooter>
             </Card>
           ))}
@@ -225,7 +277,10 @@ function UploadDialog() {
         title: input.title,
       })
 
-      await queryClient.invalidateQueries({ queryKey: imagesQuery.queryKey })
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: imagesQuery.queryKey }),
+        queryClient.invalidateQueries({ queryKey: approvedImagesQuery.queryKey }),
+      ])
       toast.success('Image téléversée')
       setOpen(false)
       reset()

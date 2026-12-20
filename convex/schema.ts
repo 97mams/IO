@@ -10,5 +10,7 @@ export default defineSchema({
     title: v.string(),
     status: v.union(v.literal('pending'), v.literal('approved')),
     uploadedAt: v.number(),
-  }).index('by_storage', ['storageId']),
+  })
+    .index('by_storage', ['storageId'])
+    .index('by_status', ['status']),
 })

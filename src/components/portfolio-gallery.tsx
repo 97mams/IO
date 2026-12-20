@@ -1,10 +1,7 @@
-import { convexQuery } from '@convex-dev/react-query'
 import { Link } from '@tanstack/react-router'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { api } from 'convex/_generated/api'
 import { ImageIcon } from 'lucide-react'
-
-const imagesQuery = convexQuery(api.images.list, {})
+import { approvedImagesQuery } from '~/lib/queries'
 
 /** Motif bento répété sur la grille : une grande image, puis des formats variés. */
 const bentoSpans = [
@@ -16,7 +13,7 @@ const bentoSpans = [
 ]
 
 export function PortfolioGallery() {
-  const { data: images } = useSuspenseQuery(imagesQuery)
+  const { data: images } = useSuspenseQuery(approvedImagesQuery)
 
   return (
     <div className="px-5 py-16 sm:px-8 sm:py-24">
@@ -38,7 +35,7 @@ export function PortfolioGallery() {
             <ImageIcon className="text-ink/40 size-10" />
             <h2 className="font-serif text-2xl">Pas encore de réalisations</h2>
             <p className="text-ink/60 max-w-md text-sm">
-              Les images ajoutées apparaîtront ici automatiquement.
+              Les images traitées apparaîtront ici automatiquement.
             </p>
             <Link
               to="/images"
